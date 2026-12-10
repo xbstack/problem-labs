@@ -8,6 +8,10 @@ This repository is the GitHub-native index for XBSTACK debugging labs. Each entr
 
 > Website index: https://www.xbstack.com/github/?utm_source=github&utm_medium=referral&utm_campaign=problem_labs&utm_content=repository_readme
 
+## Post-quantum TLS interoperability (2026-12-10)
+
+- [Controlled TLS negotiation evidence and reproducible loopback smoke test](research/pqc-tls-interoperability-20261210/README.md): historical Mac/Linux 60 attempts (48 successful, 12 expected rejections); 3/3 fresh smoke checks. Key agreement is distinct from certificate authentication. [English](https://www.xbstack.com/en/ai/post-quantum-cryptography/?utm_source=github&utm_medium=referral&utm_campaign=post_quantum_cryptography&utm_content=problem_labs_readme) · [中文](https://www.xbstack.com/ai/post-quantum-cryptography/?utm_source=github&utm_medium=referral&utm_campaign=post_quantum_cryptography&utm_content=problem_labs_readme).
+
 ## Pydantic Pax / Harness evidence (2026-11-27)
 
 - [Pinned wheel inspection, SWE81 arithmetic and offline Code Mode fixture](repro/pax-harness-evidence-20261127/README.md): 12 source/arithmetic checks and 60 timed scripted trials, zero hosted model requests. Synthetic model-request delay; not a commercial-model benchmark.
