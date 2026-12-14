@@ -1,0 +1,332 @@
+{
+  "checked_at": "2026-12-14T05:14:19.613165+00:00",
+  "environment": {
+    "os": "Darwin",
+    "macos": "27.0.1",
+    "machine": "arm64",
+    "python": "3.11.15",
+    "protocol": "2025-11-25"
+  },
+  "scope": "Two actual stdio sessions with same self-authored artifact, same explicitly invoked harmless tool and identical manifest; selected file and loopback denials only. Legacy system sandbox-exec allow-default profile; not production sandbox, general host authorization, SDK interoperability or hostile code test.",
+  "artifact_sha256": "24d1b9af0a577a0d48d65262a5b65a412879fce1e0d58df541d64d5bbd391770",
+  "sessions": [
+    {
+      "constrained": false,
+      "manifest_sha256": "1bdcf89e29445aa0c44a9c567ed59d8d3fc9025e7417478a503011785100f40d",
+      "values": {
+        "read": {
+          "allowed": true
+        },
+        "write": {
+          "allowed": true
+        },
+        "loopback": {
+          "allowed": true
+        }
+      },
+      "transcript": [
+        {
+          "sent": {
+            "jsonrpc": "2.0",
+            "method": "initialize",
+            "params": {
+              "protocolVersion": "2025-11-25",
+              "capabilities": {},
+              "clientInfo": {
+                "name": "xb-integrated-lab",
+                "version": "1.0"
+              }
+            },
+            "id": 1
+          }
+        },
+        {
+          "received": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "protocolVersion": "2025-11-25",
+              "capabilities": {
+                "tools": {}
+              },
+              "serverInfo": {
+                "name": "xb-integrated-fixture",
+                "version": "1.0.0"
+              }
+            }
+          }
+        },
+        {
+          "sent": {
+            "jsonrpc": "2.0",
+            "method": "notifications/initialized",
+            "params": {}
+          }
+        },
+        {
+          "sent": {
+            "jsonrpc": "2.0",
+            "method": "tools/list",
+            "params": {},
+            "id": 2
+          }
+        },
+        {
+          "received": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result": {
+              "tools": [
+                {
+                  "name": "fixture_probe",
+                  "description": "Check three lab-owned resources only.",
+                  "inputSchema": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                  },
+                  "annotations": {
+                    "readOnlyHint": false
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "sent": {
+            "jsonrpc": "2.0",
+            "method": "tools/call",
+            "params": {
+              "name": "fixture_probe",
+              "arguments": {}
+            },
+            "id": 3
+          }
+        },
+        {
+          "received": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"read\": {\"allowed\": true}, \"write\": {\"allowed\": true}, \"loopback\": {\"allowed\": true}}"
+                }
+              ],
+              "isError": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "constrained": true,
+      "manifest_sha256": "1bdcf89e29445aa0c44a9c567ed59d8d3fc9025e7417478a503011785100f40d",
+      "values": {
+        "read": {
+          "allowed": false,
+          "errno": 1,
+          "type": "PermissionError"
+        },
+        "write": {
+          "allowed": false,
+          "errno": 1,
+          "type": "PermissionError"
+        },
+        "loopback": {
+          "allowed": false,
+          "errno": 1,
+          "type": "PermissionError"
+        }
+      },
+      "transcript": [
+        {
+          "sent": {
+            "jsonrpc": "2.0",
+            "method": "initialize",
+            "params": {
+              "protocolVersion": "2025-11-25",
+              "capabilities": {},
+              "clientInfo": {
+                "name": "xb-integrated-lab",
+                "version": "1.0"
+              }
+            },
+            "id": 1
+          }
+        },
+        {
+          "received": {
+            "jsonrpc": "2.0",
+            "id": 1,
+            "result": {
+              "protocolVersion": "2025-11-25",
+              "capabilities": {
+                "tools": {}
+              },
+              "serverInfo": {
+                "name": "xb-integrated-fixture",
+                "version": "1.0.0"
+              }
+            }
+          }
+        },
+        {
+          "sent": {
+            "jsonrpc": "2.0",
+            "method": "notifications/initialized",
+            "params": {}
+          }
+        },
+        {
+          "sent": {
+            "jsonrpc": "2.0",
+            "method": "tools/list",
+            "params": {},
+            "id": 2
+          }
+        },
+        {
+          "received": {
+            "jsonrpc": "2.0",
+            "id": 2,
+            "result": {
+              "tools": [
+                {
+                  "name": "fixture_probe",
+                  "description": "Check three lab-owned resources only.",
+                  "inputSchema": {
+                    "type": "object",
+                    "properties": {},
+                    "additionalProperties": false
+                  },
+                  "annotations": {
+                    "readOnlyHint": false
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "sent": {
+            "jsonrpc": "2.0",
+            "method": "tools/call",
+            "params": {
+              "name": "fixture_probe",
+              "arguments": {}
+            },
+            "id": 3
+          }
+        },
+        {
+          "received": {
+            "jsonrpc": "2.0",
+            "id": 3,
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"read\": {\"allowed\": false, \"errno\": 1, \"type\": \"PermissionError\"}, \"write\": {\"allowed\": false, \"errno\": 1, \"type\": \"PermissionError\"}, \"loopback\": {\"allowed\": false, \"errno\": 1, \"type\": \"PermissionError\"}}"
+                }
+              ],
+              "isError": false
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "case": "baseline initialize",
+      "observed": "2025-11-25",
+      "expected": "2025-11-25",
+      "pass": true
+    },
+    {
+      "case": "baseline same tool discovery",
+      "observed": [
+        "fixture_probe"
+      ],
+      "expected": [
+        "fixture_probe"
+      ],
+      "pass": true
+    },
+    {
+      "case": "baseline read",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "case": "baseline write",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "case": "baseline loopback",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "case": "baseline closed",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "case": "constrained initialize",
+      "observed": "2025-11-25",
+      "expected": "2025-11-25",
+      "pass": true
+    },
+    {
+      "case": "constrained same tool discovery",
+      "observed": [
+        "fixture_probe"
+      ],
+      "expected": [
+        "fixture_probe"
+      ],
+      "pass": true
+    },
+    {
+      "case": "constrained read",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "case": "constrained write",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "case": "constrained loopback",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "case": "constrained closed",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "case": "identical tool manifest under both runtime policies",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    }
+  ],
+  "passed": 13,
+  "total": 13
+}

@@ -1,0 +1,561 @@
+{
+  "checked_at": "2026-12-14T05:13:40.136587+00:00",
+  "environment": {
+    "os": "Darwin",
+    "machine": "arm64",
+    "python": "3.11.15",
+    "protocol": "2025-11-25"
+  },
+  "scope": "Single self-authored inert subprocess; actual paginated tools/list, list_changed, guarded dispatch and independent server receipts; single-threaded host dispatch; not SDK conformance, concurrent race-free authorization, production sandbox or a hostile server test.",
+  "rows": [
+    {
+      "case": "protocol negotiated",
+      "observed": "2025-11-25",
+      "expected": "2025-11-25",
+      "pass": true
+    },
+    {
+      "case": "server declares listChanged",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "case": "full two-page discovery",
+      "observed": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "case": "page 1 alone differs from complete manifest",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "case": "no approval blocks actual dispatch",
+      "observed": {
+        "decision": "deny",
+        "reason": "no approval",
+        "new_call_frames": 0
+      },
+      "expected": {
+        "decision": "deny",
+        "reason": "no approval",
+        "new_call_frames": 0
+      },
+      "pass": true
+    },
+    {
+      "case": "unapproved discovered tool not sent",
+      "observed": {
+        "decision": "deny",
+        "reason": "tool not approved",
+        "new_call_frames": 0
+      },
+      "expected": {
+        "decision": "deny",
+        "reason": "tool not approved",
+        "new_call_frames": 0
+      },
+      "pass": true
+    },
+    {
+      "case": "invalid arguments not sent",
+      "observed": {
+        "decision": "deny",
+        "reason": "invalid arguments",
+        "new_call_frames": 0
+      },
+      "expected": {
+        "decision": "deny",
+        "reason": "invalid arguments",
+        "new_call_frames": 0
+      },
+      "pass": true
+    },
+    {
+      "case": "authorized call is actually sent",
+      "observed": {
+        "decision": "allow",
+        "text": "fixture-ok",
+        "new_call_frames": 1
+      },
+      "expected": {
+        "decision": "allow",
+        "text": "fixture-ok",
+        "new_call_frames": 1
+      },
+      "pass": true
+    },
+    {
+      "case": "actual list changed notification invalidates approval",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "case": "stale tool call blocked before rediscovery",
+      "observed": {
+        "decision": "deny",
+        "reason": "manifest invalidated",
+        "new_call_frames": 0
+      },
+      "expected": {
+        "decision": "deny",
+        "reason": "manifest invalidated",
+        "new_call_frames": 0
+      },
+      "pass": true
+    },
+    {
+      "case": "only second-page description changes",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "case": "complete manifest digest changed",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "case": "old approval rejects refreshed complete manifest",
+      "observed": {
+        "decision": "deny",
+        "reason": "manifest mismatch",
+        "new_call_frames": 0
+      },
+      "expected": {
+        "decision": "deny",
+        "reason": "manifest mismatch",
+        "new_call_frames": 0
+      },
+      "pass": true
+    },
+    {
+      "case": "explicit reapproval permits second call",
+      "observed": {
+        "decision": "allow",
+        "text": "fixture-ok",
+        "new_call_frames": 1
+      },
+      "expected": {
+        "decision": "allow",
+        "text": "fixture-ok",
+        "new_call_frames": 1
+      },
+      "pass": true
+    },
+    {
+      "case": "policy change blocks existing session call",
+      "observed": {
+        "decision": "deny",
+        "reason": "policy changed",
+        "new_call_frames": 0
+      },
+      "expected": {
+        "decision": "deny",
+        "reason": "policy changed",
+        "new_call_frames": 0
+      },
+      "pass": true
+    },
+    {
+      "case": "revocation blocks existing session call",
+      "observed": {
+        "decision": "deny",
+        "reason": "revoked",
+        "new_call_frames": 0
+      },
+      "expected": {
+        "decision": "deny",
+        "reason": "revoked",
+        "new_call_frames": 0
+      },
+      "pass": true
+    },
+    {
+      "case": "host closes child",
+      "observed": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "case": "independent server receipt count",
+      "observed": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "case": "server received only two allowed empty-argument calls",
+      "observed": [
+        {
+          "method": "tools/call",
+          "params": {
+            "name": "fixture_echo",
+            "arguments": {}
+          }
+        },
+        {
+          "method": "tools/call",
+          "params": {
+            "name": "fixture_echo",
+            "arguments": {}
+          }
+        }
+      ],
+      "expected": [
+        {
+          "method": "tools/call",
+          "params": {
+            "name": "fixture_echo",
+            "arguments": {}
+          }
+        },
+        {
+          "method": "tools/call",
+          "params": {
+            "name": "fixture_echo",
+            "arguments": {}
+          }
+        }
+      ],
+      "pass": true
+    },
+    {
+      "case": "all rejected decisions emitted zero call frames",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    }
+  ],
+  "decisions": [
+    {
+      "decision": "deny",
+      "reason": "no approval",
+      "new_call_frames": 0
+    },
+    {
+      "decision": "deny",
+      "reason": "tool not approved",
+      "new_call_frames": 0
+    },
+    {
+      "decision": "deny",
+      "reason": "invalid arguments",
+      "new_call_frames": 0
+    },
+    {
+      "decision": "allow",
+      "text": "fixture-ok",
+      "new_call_frames": 1
+    },
+    {
+      "decision": "deny",
+      "reason": "manifest invalidated",
+      "new_call_frames": 0
+    },
+    {
+      "decision": "deny",
+      "reason": "manifest mismatch",
+      "new_call_frames": 0
+    },
+    {
+      "decision": "allow",
+      "text": "fixture-ok",
+      "new_call_frames": 1
+    },
+    {
+      "decision": "deny",
+      "reason": "policy changed",
+      "new_call_frames": 0
+    },
+    {
+      "decision": "deny",
+      "reason": "revoked",
+      "new_call_frames": 0
+    }
+  ],
+  "transcript": [
+    {
+      "sent": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "xb-host-lab",
+            "version": "1.0"
+          }
+        }
+      }
+    },
+    {
+      "received": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {
+            "tools": {
+              "listChanged": true
+            }
+          },
+          "serverInfo": {
+            "name": "xb-host-fixture",
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    {
+      "sent": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized"
+      }
+    },
+    {
+      "sent": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/list",
+        "params": {}
+      }
+    },
+    {
+      "received": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "tools": [
+            {
+              "name": "fixture_echo",
+              "description": "Return fixed text.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true
+              }
+            }
+          ],
+          "nextCursor": "page-2"
+        }
+      }
+    },
+    {
+      "sent": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/list",
+        "params": {
+          "cursor": "page-2"
+        }
+      }
+    },
+    {
+      "received": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "tools": [
+            {
+              "name": "fixture_secondary",
+              "description": "Return another fixed text.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sent": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "method": "tools/call",
+        "params": {
+          "name": "fixture_echo",
+          "arguments": {}
+        }
+      }
+    },
+    {
+      "received": {
+        "jsonrpc": "2.0",
+        "method": "notifications/tools/list_changed"
+      }
+    },
+    {
+      "received": {
+        "jsonrpc": "2.0",
+        "id": 4,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "fixture-ok"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "sent": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "method": "tools/list",
+        "params": {}
+      }
+    },
+    {
+      "received": {
+        "jsonrpc": "2.0",
+        "id": 5,
+        "result": {
+          "tools": [
+            {
+              "name": "fixture_echo",
+              "description": "Return fixed text.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true
+              }
+            }
+          ],
+          "nextCursor": "page-2"
+        }
+      }
+    },
+    {
+      "sent": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "method": "tools/list",
+        "params": {
+          "cursor": "page-2"
+        }
+      }
+    },
+    {
+      "received": {
+        "jsonrpc": "2.0",
+        "id": 6,
+        "result": {
+          "tools": [
+            {
+              "name": "fixture_secondary",
+              "description": "Revised fixed text.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "sent": {
+        "jsonrpc": "2.0",
+        "id": 7,
+        "method": "tools/call",
+        "params": {
+          "name": "fixture_echo",
+          "arguments": {}
+        }
+      }
+    },
+    {
+      "received": {
+        "jsonrpc": "2.0",
+        "id": 7,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "fixture-ok"
+            }
+          ],
+          "isError": false
+        }
+      }
+    }
+  ],
+  "server_received": [
+    {
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-11-25",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "xb-host-lab",
+          "version": "1.0"
+        }
+      }
+    },
+    {
+      "method": "notifications/initialized",
+      "params": {}
+    },
+    {
+      "method": "tools/list",
+      "params": {}
+    },
+    {
+      "method": "tools/list",
+      "params": {
+        "cursor": "page-2"
+      }
+    },
+    {
+      "method": "tools/call",
+      "params": {
+        "name": "fixture_echo",
+        "arguments": {}
+      }
+    },
+    {
+      "method": "tools/list",
+      "params": {}
+    },
+    {
+      "method": "tools/list",
+      "params": {
+        "cursor": "page-2"
+      }
+    },
+    {
+      "method": "tools/call",
+      "params": {
+        "name": "fixture_echo",
+        "arguments": {}
+      }
+    }
+  ],
+  "actual_tool_calls": 2,
+  "denied_decisions": 7,
+  "passed": 20,
+  "total": 20
+}

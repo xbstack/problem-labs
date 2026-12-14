@@ -1,0 +1,348 @@
+{
+  "checked_at": "2026-12-14T04:52:07.372271+00:00",
+  "environment": {
+    "os": "Darwin",
+    "machine": "arm64",
+    "python": "3.11.15",
+    "protocol": "2025-11-25",
+    "transport": "actual subprocess stdin/stdout JSON-RPC",
+    "implementation": "minimal self-authored fixture; no SDK installed"
+  },
+  "scope": "Two harmless self-authored fixture subprocesses; actual initialize, initialized, tools/list, constant tools/call; prototype admission and revocation; not full MCP conformance, remote servers, registry provenance or OS sandbox.",
+  "artifact_digests": {
+    "A": "ab3baf378d885fa8a6619161c9f60cd768102677c7e50fa3570d30e77ab85c6c",
+    "B": "6199334efdac4c12702beec3a0ce3840becb51ccaed461f7f76bbab11dec8c29"
+  },
+  "child_processes_started": 2,
+  "rows": [
+    {
+      "case": "approved exact fixture starts",
+      "observed": "allow",
+      "expected": "allow",
+      "pass": true,
+      "decision": "allow",
+      "new_processes": 1
+    },
+    {
+      "case": "actual initialize response protocol version",
+      "observed": "2025-11-25",
+      "expected": "2025-11-25",
+      "pass": true
+    },
+    {
+      "case": "actual tools/list discovers one inert tool",
+      "observed": [
+        "fixture_echo"
+      ],
+      "expected": [
+        "fixture_echo"
+      ],
+      "pass": true
+    },
+    {
+      "case": "actual approved fixture call returns fixed value",
+      "observed": "fixture-ok",
+      "expected": "fixture-ok",
+      "pass": true
+    },
+    {
+      "case": "same version changed bytes blocked before spawn",
+      "observed": {
+        "decision": "deny",
+        "new_processes": 0,
+        "reasons": [
+          "digest mismatch"
+        ]
+      },
+      "expected": {
+        "decision": "deny",
+        "new_processes": 0,
+        "reasons": [
+          "digest mismatch"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": "missing approval blocked before spawn",
+      "observed": {
+        "decision": "deny",
+        "new_processes": 0,
+        "reasons": [
+          "no approval"
+        ]
+      },
+      "expected": {
+        "decision": "deny",
+        "new_processes": 0,
+        "reasons": [
+          "no approval"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": "expired approval blocked before spawn",
+      "observed": {
+        "decision": "deny",
+        "new_processes": 0,
+        "reasons": [
+          "expired"
+        ]
+      },
+      "expected": {
+        "decision": "deny",
+        "new_processes": 0,
+        "reasons": [
+          "expired"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": "stale policy epoch blocked before spawn",
+      "observed": {
+        "decision": "deny",
+        "new_processes": 0,
+        "reasons": [
+          "policy epoch mismatch"
+        ]
+      },
+      "expected": {
+        "decision": "deny",
+        "new_processes": 0,
+        "reasons": [
+          "policy epoch mismatch"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": "revoked approval blocks fresh launch",
+      "observed": {
+        "decision": "deny",
+        "new_processes": 0,
+        "reasons": [
+          "revoked"
+        ]
+      },
+      "expected": {
+        "decision": "deny",
+        "new_processes": 0,
+        "reasons": [
+          "revoked"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "case": "revocation alone did not terminate existing child",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "case": "host explicitly closes revoked running fixture",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "case": "changed fixture separately approved at new epoch starts",
+      "observed": "allow",
+      "expected": "allow",
+      "pass": true,
+      "decision": "allow",
+      "new_processes": 1
+    },
+    {
+      "case": "both fixture versions stay identical",
+      "observed": "1.0.0",
+      "expected": "1.0.0",
+      "pass": true
+    },
+    {
+      "case": "actual tools/list manifest digest changes after revision",
+      "observed": true,
+      "expected": true,
+      "pass": true,
+      "old_manifest_sha256": "b809e1d398bd5100d5da8806eb235d4b0dc6ac5857fa281aca5af6cbb4c9b7ab",
+      "new_manifest_sha256": "cd658cf35146305260a9d91ec5d7711c04e06f5fbdcb4302a99b7313f01e56e1"
+    },
+    {
+      "case": "old tool approval withheld on changed manifest",
+      "observed": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "case": "reviewed replacement session stopped after manifest mismatch",
+      "observed": true,
+      "expected": true,
+      "pass": true
+    }
+  ],
+  "transcripts": [
+    {
+      "session": "A",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "xbstack-lab",
+            "version": "1.0"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {
+            "tools": {}
+          },
+          "serverInfo": {
+            "name": "xb-inert-mcp",
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    {
+      "session": "A",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized"
+      },
+      "notification": true
+    },
+    {
+      "session": "A",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/list",
+        "params": {}
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "tools": [
+            {
+              "name": "fixture_echo",
+              "description": "Return a fixed demonstration value.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "session": "A",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "method": "tools/call",
+        "params": {
+          "name": "fixture_echo",
+          "arguments": {}
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "fixture-ok"
+            }
+          ],
+          "isError": false
+        }
+      }
+    },
+    {
+      "session": "B",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": "initialize",
+        "params": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {},
+          "clientInfo": {
+            "name": "xbstack-lab",
+            "version": "1.0"
+          }
+        }
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2025-11-25",
+          "capabilities": {
+            "tools": {}
+          },
+          "serverInfo": {
+            "name": "xb-inert-mcp",
+            "version": "1.0.0"
+          }
+        }
+      }
+    },
+    {
+      "session": "B",
+      "request": {
+        "jsonrpc": "2.0",
+        "method": "notifications/initialized"
+      },
+      "notification": true
+    },
+    {
+      "session": "B",
+      "request": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "method": "tools/list",
+        "params": {}
+      },
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "tools": [
+            {
+              "name": "fixture_echo",
+              "description": "Return the same fixed value (reviewed revision).",
+              "inputSchema": {
+                "type": "object",
+                "properties": {},
+                "additionalProperties": false
+              },
+              "annotations": {
+                "readOnlyHint": true
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "passed": 16,
+  "total": 16
+}

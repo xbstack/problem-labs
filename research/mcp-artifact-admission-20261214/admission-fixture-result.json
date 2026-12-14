@@ -1,0 +1,97 @@
+{
+  "checked_at": "2026-12-14T03:49:12.765275+00:00",
+  "environment": {
+    "platform": "Darwin",
+    "machine": "arm64",
+    "python": "3.11.15"
+  },
+  "scope": "offline synthetic artifact admission unit checks and two child environment inheritance observations; not actual provenance signature verification, package installation, malware analysis, or OS sandbox test",
+  "approved_artifact_sha256": "db475b2c6e915ab1c2cf6240d43c06ad8f074ecc0fd0ec10f0816dacc616b812",
+  "other_benign_artifact_sha256": "7359df1f7bce244e89cadfd5980202a408aa381cfbedb47a7e459ccde4ce8849",
+  "rows": [
+    {
+      "case": "approved fixture",
+      "expected_accept": true,
+      "observed_accept": true,
+      "reasons": [],
+      "pass": true
+    },
+    {
+      "case": "same version changed content",
+      "expected_accept": false,
+      "observed_accept": false,
+      "reasons": [
+        "artifact digest differs"
+      ],
+      "pass": true
+    },
+    {
+      "case": "different version",
+      "expected_accept": false,
+      "observed_accept": false,
+      "reasons": [
+        "version differs"
+      ],
+      "pass": true
+    },
+    {
+      "case": "different publisher",
+      "expected_accept": false,
+      "observed_accept": false,
+      "reasons": [
+        "publisher differs"
+      ],
+      "pass": true
+    },
+    {
+      "case": "missing provenance verification",
+      "expected_accept": false,
+      "observed_accept": false,
+      "reasons": [
+        "provenance not verified"
+      ],
+      "pass": true
+    },
+    {
+      "case": "different package name",
+      "expected_accept": false,
+      "observed_accept": false,
+      "reasons": [
+        "name differs"
+      ],
+      "pass": true
+    },
+    {
+      "case": "missing independent review",
+      "expected_accept": false,
+      "observed_accept": false,
+      "reasons": [
+        "review_id differs"
+      ],
+      "pass": true
+    },
+    {
+      "case": "changed content with new self-reported hash",
+      "expected_accept": false,
+      "observed_accept": false,
+      "reasons": [
+        "artifact digest differs"
+      ],
+      "pass": true
+    },
+    {
+      "case": "explicit dummy env includes marker",
+      "expected_marker_present": 1,
+      "observed_marker_present": 1,
+      "pass": true
+    },
+    {
+      "case": "explicit allowlist omits dummy marker",
+      "expected_marker_present": 0,
+      "observed_marker_present": 0,
+      "pass": true
+    }
+  ],
+  "passed": 10,
+  "total": 10
+}

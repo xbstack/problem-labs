@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-14T04:53:02.195499+00:00",
+  "executable": "/usr/local/bin/sandbox-exec",
+  "rows": [
+    {
+      "case": "baseline true",
+      "exit_code": 0,
+      "expected": 0,
+      "pass": true,
+      "stderr": ""
+    },
+    {
+      "case": "deny-default true",
+      "exit_code": 0,
+      "expected": "nonzero",
+      "pass": false,
+      "stderr": ""
+    }
+  ],
+  "conclusion": "Do not trust legacy profile in this environment without verified negative controls; no production sandbox claim."
+}

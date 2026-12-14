@@ -1,0 +1,114 @@
+{
+  "checked_at": "2026-12-14T04:01:14.796302+00:00",
+  "environment": {
+    "os": "Darwin",
+    "machine": "arm64",
+    "python": "3.11.15",
+    "openssl": "OpenSSL 3.6.3 9 Jun 2026 (Library: OpenSSL 3.6.3 9 Jun 2026)",
+    "pip": "pip 26.1"
+  },
+  "scope": "Real local Ed25519 signature verification using ephemeral trust keys, independently pinned inert wheel digests, offline pip hash verification dry-run. Not PyPI/Sigstore attestation, malware testing, real MCP startup or OS sandbox. No network, install, secret access or external package.",
+  "fixture_digests": {
+    "approved": "fb276258529cd477f7f37bfb60661d0d7d312997f1e67032acd6a51880446469",
+    "changed": "7ed1003a16b45960702d6f0d513cfe4e9bc0242d4c0c850008e0a2b4fdc4fc4d"
+  },
+  "rows": [
+    {
+      "group": "local_ed25519",
+      "case": "approved manifest, approved key",
+      "expected_success": true,
+      "observed_success": true,
+      "exit_code": 0,
+      "pass_": true,
+      "diagnostic": "Signature Verified Successfully"
+    },
+    {
+      "group": "local_ed25519",
+      "case": "changed manifest, old signature",
+      "expected_success": false,
+      "observed_success": false,
+      "exit_code": 1,
+      "pass_": true,
+      "diagnostic": "Signature Verification Failure\n\n803F6FFD01000000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:785:ED25519 digest_verify:"
+    },
+    {
+      "group": "local_ed25519",
+      "case": "approved manifest, wrong trusted key",
+      "expected_success": false,
+      "observed_success": false,
+      "exit_code": 1,
+      "pass_": true,
+      "diagnostic": "Signature Verification Failure\n\n803F6FFD01000000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:785:ED25519 digest_verify:"
+    },
+    {
+      "group": "local_ed25519",
+      "case": "signature from other key",
+      "expected_success": false,
+      "observed_success": false,
+      "exit_code": 1,
+      "pass_": true,
+      "diagnostic": "Signature Verification Failure\n\n803F6FFD01000000:error:030000EA:digital envelope routines:EVP_DigestVerify:provider signature failure:crypto/evp/m_sigver.c:785:ED25519 digest_verify:"
+    },
+    {
+      "group": "local_ed25519",
+      "case": "changed manifest, valid new signature from reviewer",
+      "expected_success": true,
+      "observed_success": true,
+      "exit_code": 0,
+      "pass_": true,
+      "diagnostic": "Signature Verified Successfully"
+    },
+    {
+      "group": "independent_digest",
+      "case": "approved artifact matches independent pin",
+      "expected_success": true,
+      "observed_success": true,
+      "pass_": true
+    },
+    {
+      "group": "independent_digest",
+      "case": "valid newly signed changed artifact does not match original pin",
+      "expected_success": false,
+      "observed_success": false,
+      "pass_": true
+    },
+    {
+      "group": "pip_offline_dry_run",
+      "case": "approved wheel and pinned hash",
+      "expected_success": true,
+      "observed_success": true,
+      "exit_code": 0,
+      "pass_": true,
+      "diagnostic": "Processing <TEMP>/a/xb_admission_fixture-1.0.0-py3-none-any.whl (from -r <TEMP>/requirements.txt (line 1))\nWould install xb-admission-fixture-1.0.0"
+    },
+    {
+      "group": "pip_offline_dry_run",
+      "case": "changed same-version wheel and old hash",
+      "expected_success": false,
+      "observed_success": false,
+      "exit_code": 1,
+      "pass_": true,
+      "diagnostic": "Processing <TEMP>/b/xb_admission_fixture-1.0.0-py3-none-any.whl (from -r <TEMP>/requirements.txt (line 1))\n\nERROR: THESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE. If you have updated the package versions, please update the hashes. Otherwise, examine the package contents carefully; someone may have tampered with them.\n    xb-admission-fixture==1.0.0 from file://<TEMP>/b/xb_admission_fixture-1.0.0-py3-none-any.whl (from -r <TEMP>/requirements.txt (line 1)):\n        Expected sha256 fb276258529cd477f7f37bfb60661d0d7d312997f1e67032acd6a51880446469\n             Got        7ed1003a16b45960702d6f0d513cfe4e9bc0242d4c0c850008e0a2b4fdc4fc4d"
+    },
+    {
+      "group": "pip_offline_dry_run",
+      "case": "changed wheel and freshly selected hash",
+      "expected_success": true,
+      "observed_success": true,
+      "exit_code": 0,
+      "pass_": true,
+      "diagnostic": "Processing <TEMP>/b/xb_admission_fixture-1.0.0-py3-none-any.whl (from -r <TEMP>/requirements.txt (line 1))\nWould install xb-admission-fixture-1.0.0"
+    },
+    {
+      "group": "pip_offline_dry_run",
+      "case": "missing hash",
+      "expected_success": false,
+      "observed_success": false,
+      "exit_code": 1,
+      "pass_": true,
+      "diagnostic": "Processing <TEMP>/a/xb_admission_fixture-1.0.0-py3-none-any.whl (from -r <TEMP>/requirements.txt (line 1))\n\nERROR: Hashes are required in --require-hashes mode, but they are missing from some requirements. Here is a list of those requirements along with the hashes their downloaded archives actually had. Add lines like these to your requirements files to prevent tampering. (If you did not enable --require-hashes manually, note that it turns on automatically when any package has a hash.)\n    file://<TEMP>/a/xb_admission_fixture-1.0.0-py3-none-any.whl --hash=sha256:fb276258529cd477f7f37bfb60661d0d7d312997f1e67032acd6a51880446469"
+    }
+  ],
+  "passed": 11,
+  "total": 11
+}

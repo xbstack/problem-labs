@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-14T04:53:17.863931+00:00",
+  "system_path": "/usr/bin/sandbox-exec",
+  "exists": true,
+  "rows": [
+    {
+      "case": "baseline true",
+      "exit_code": 0,
+      "expected": 0,
+      "pass": true,
+      "stderr": ""
+    },
+    {
+      "case": "deny-default true",
+      "exit_code": 71,
+      "expected": "nonzero",
+      "pass": true,
+      "stderr": "sandbox-exec: execvp() of '/usr/bin/true' failed: Operation not permitted\n"
+    }
+  ]
+}

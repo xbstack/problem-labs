@@ -1,0 +1,76 @@
+{
+  "checked_at": "2026-12-14T04:53:29.593508+00:00",
+  "environment": {
+    "os": "Darwin",
+    "machine": "arm64",
+    "python": "3.11.15",
+    "macos": "27.0.1"
+  },
+  "scope": "Legacy sandbox-exec, allow-default lab profile denying only one synthetic file's data/read/write and networking; localhost-only network probe. Not comprehensive sandbox, not integrated with MCP fixture, no external connection or real data.",
+  "tool_available": true,
+  "executable": "/usr/bin/sandbox-exec",
+  "rows": [
+    {
+      "resource": "read",
+      "legacy_profile": false,
+      "expected_allowed": true,
+      "observed_allowed": true,
+      "exit_code": 0,
+      "pass": true,
+      "stdout": "{\"allowed\": true}",
+      "stderr": ""
+    },
+    {
+      "resource": "read",
+      "legacy_profile": true,
+      "expected_allowed": false,
+      "observed_allowed": false,
+      "exit_code": 0,
+      "pass": true,
+      "stdout": "{\"allowed\": false, \"errno\": 1, \"error_type\": \"PermissionError\"}",
+      "stderr": ""
+    },
+    {
+      "resource": "write",
+      "legacy_profile": false,
+      "expected_allowed": true,
+      "observed_allowed": true,
+      "exit_code": 0,
+      "pass": true,
+      "stdout": "{\"allowed\": true}",
+      "stderr": ""
+    },
+    {
+      "resource": "write",
+      "legacy_profile": true,
+      "expected_allowed": false,
+      "observed_allowed": false,
+      "exit_code": 0,
+      "pass": true,
+      "stdout": "{\"allowed\": false, \"errno\": 1, \"error_type\": \"PermissionError\"}",
+      "stderr": ""
+    },
+    {
+      "resource": "loopback",
+      "legacy_profile": false,
+      "expected_allowed": true,
+      "observed_allowed": true,
+      "exit_code": 0,
+      "pass": true,
+      "stdout": "{\"allowed\": true}",
+      "stderr": ""
+    },
+    {
+      "resource": "loopback",
+      "legacy_profile": true,
+      "expected_allowed": false,
+      "observed_allowed": false,
+      "exit_code": 0,
+      "pass": true,
+      "stdout": "{\"allowed\": false, \"errno\": 1, \"error_type\": \"PermissionError\"}",
+      "stderr": ""
+    }
+  ],
+  "passed": 6,
+  "total": 6
+}
