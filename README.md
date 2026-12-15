@@ -8,6 +8,10 @@ This repository is the GitHub-native index for XBSTACK debugging labs. Each entr
 
 > Website index: https://www.xbstack.com/github/?utm_source=github&utm_medium=referral&utm_campaign=problem_labs&utm_content=repository_readme
 
+## MCP server artifact admission and runtime boundaries (2026-12-14 lab)
+
+- [Pinned defensive reproduction and original JSON receipts](https://github.com/xbstack/problem-labs/blob/fd457431c57070369b045aead052b3302916a5e6/research/mcp-artifact-admission-20261214/README.md): 76/76 primary bounded checks; 6/10 diagnostic controls; 82/86 recorded observations overall. Self-authored inert fixtures, ephemeral keys, local subprocesses and loopback only. Not a malicious-package detection rate or production security certification. [English analysis](https://www.xbstack.com/en/ai/mcp-server-package-admission-security/?utm_source=github&utm_medium=referral&utm_campaign=mcp_server_package_admission_security&utm_content=problem_labs_readme) · [中文研究](https://www.xbstack.com/ai/mcp-server-package-admission-security/?utm_source=github&utm_medium=referral&utm_campaign=mcp_server_package_admission_security&utm_content=problem_labs_readme).
+
 ## Post-quantum TLS interoperability (2026-12-10)
 
 - [Controlled TLS negotiation evidence and reproducible loopback smoke test](research/pqc-tls-interoperability-20261210/README.md): historical Mac/Linux 60 attempts (48 successful, 12 expected rejections); 3/3 fresh smoke checks. Key agreement is distinct from certificate authentication. [English](https://www.xbstack.com/en/ai/post-quantum-cryptography/?utm_source=github&utm_medium=referral&utm_campaign=post_quantum_cryptography&utm_content=problem_labs_readme) · [中文](https://www.xbstack.com/ai/post-quantum-cryptography/?utm_source=github&utm_medium=referral&utm_campaign=post_quantum_cryptography&utm_content=problem_labs_readme).
