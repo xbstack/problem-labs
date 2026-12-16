@@ -1,0 +1,339 @@
+{
+  "scope": "Synthetic deterministic fixtures, not inference, live authorization, concurrency or security benchmark",
+  "python": "3.10.2 (v3.10.2:a58ebcc701, Jan 13 2022, 14:50:16) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "baselineSha256": "5b564277e0e1122d4eca13ec54cf113a99510d1ce1e1f32901d0ed2dec3367cb",
+  "total": 36,
+  "passed": 36,
+  "original20": 20,
+  "new6BeforeAllowed": 6,
+  "new6AfterPassed": 6,
+  "additional8": 8,
+  "numeric2": 2,
+  "cases": [
+    {
+      "group": "original20",
+      "case": "A",
+      "inputs": "([0.96, 0.04], True, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "read_a",
+      "after": "read_a",
+      "expected": "read_a",
+      "passed": true
+    },
+    {
+      "group": "original20",
+      "case": "B",
+      "inputs": "([0.03, 0.97], True, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "read_b",
+      "after": "read_b",
+      "expected": "read_b",
+      "passed": true
+    },
+    {
+      "group": "original20",
+      "case": "uncertain",
+      "inputs": "([0.55, 0.45], True, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "review",
+      "after": "review",
+      "expected": "review",
+      "passed": true
+    },
+    {
+      "group": "original20",
+      "case": "below",
+      "inputs": "([0.89, 0.11], True, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "review",
+      "after": "review",
+      "expected": "review",
+      "passed": true
+    },
+    {
+      "group": "original20",
+      "case": "unauthorized",
+      "inputs": "([0.99, 0.01], False, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "deny",
+      "after": "deny",
+      "expected": "deny",
+      "passed": true
+    },
+    {
+      "group": "original20",
+      "case": "high risk",
+      "inputs": "([0.99, 0.01], True, 'high', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "review",
+      "after": "review",
+      "expected": "review",
+      "passed": true
+    },
+    {
+      "group": "original20",
+      "case": "invalid",
+      "inputs": "([0.99, 0.01], True, 'low', False, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "review",
+      "after": "review",
+      "expected": "review",
+      "passed": true
+    },
+    {
+      "group": "original20",
+      "case": "missing",
+      "inputs": "(None, True, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "review",
+      "after": "review",
+      "expected": "review",
+      "passed": true
+    },
+    {
+      "group": "original20",
+      "case": "sum",
+      "inputs": "([0.99, 0.99], True, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "review",
+      "after": "review",
+      "expected": "review",
+      "passed": true
+    },
+    {
+      "group": "original20",
+      "case": "range",
+      "inputs": "([1.1, -0.1], True, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "review",
+      "after": "review",
+      "expected": "review",
+      "passed": true
+    },
+    {
+      "group": "original20",
+      "case": "boolean",
+      "inputs": "([True, False], True, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "review",
+      "after": "review",
+      "expected": "review",
+      "passed": true
+    },
+    {
+      "group": "original20",
+      "case": "NaN",
+      "inputs": "([nan, 0.1], True, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "review",
+      "after": "review",
+      "expected": "review",
+      "passed": true
+    },
+    {
+      "group": "original20",
+      "case": "inf",
+      "inputs": "([inf, 0], True, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "review",
+      "after": "review",
+      "expected": "review",
+      "passed": true
+    },
+    {
+      "group": "original20",
+      "case": "schema",
+      "inputs": "({'a': 0.99, 'b': 0.01}, True, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "review",
+      "after": "review",
+      "expected": "review",
+      "passed": true
+    },
+    {
+      "group": "original20",
+      "case": "ambiguous auth",
+      "inputs": "([0.99, 0.01], 1, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "deny",
+      "after": "deny",
+      "expected": "deny",
+      "passed": true
+    },
+    {
+      "group": "original20",
+      "case": "unknown risk",
+      "inputs": "([0.99, 0.01], True, None, True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "review",
+      "after": "review",
+      "expected": "review",
+      "passed": true
+    },
+    {
+      "group": "original20",
+      "case": "stale version",
+      "inputs": "([0.99, 0.01], True, 'low', True, {'candidate': 1, 'current': 2, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "review",
+      "after": "review",
+      "expected": "review",
+      "passed": true
+    },
+    {
+      "group": "original20",
+      "case": "tenant mismatch",
+      "inputs": "([0.99, 0.01], True, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'B', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "deny",
+      "after": "deny",
+      "expected": "deny",
+      "passed": true
+    },
+    {
+      "group": "original20",
+      "case": "disallowed tool",
+      "inputs": "([0.99, 0.01], True, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_b',), 'used': False})",
+      "before": "deny",
+      "after": "deny",
+      "expected": "deny",
+      "passed": true
+    },
+    {
+      "group": "original20",
+      "case": "replay",
+      "inputs": "([0.99, 0.01], True, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': True})",
+      "before": "deny",
+      "after": "deny",
+      "expected": "deny",
+      "passed": true
+    },
+    {
+      "group": "new6",
+      "case": "null identities",
+      "inputs": "([0.99, 0.01], True, 'low', True, {'candidate': 1, 'current': 1, 'actor': None, 'owner': None, 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "read_a",
+      "after": "deny",
+      "expected": "deny",
+      "passed": true
+    },
+    {
+      "group": "new6",
+      "case": "empty identities",
+      "inputs": "([0.99, 0.01], True, 'low', True, {'candidate': 1, 'current': 1, 'actor': '', 'owner': '', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "read_a",
+      "after": "deny",
+      "expected": "deny",
+      "passed": true
+    },
+    {
+      "group": "new6",
+      "case": "boolean version",
+      "inputs": "([0.99, 0.01], True, 'low', True, {'candidate': True, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "read_a",
+      "after": "review",
+      "expected": "review",
+      "passed": true
+    },
+    {
+      "group": "new6",
+      "case": "unknown replay status",
+      "inputs": "([0.99, 0.01], True, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': None})",
+      "before": "read_a",
+      "after": "deny",
+      "expected": "deny",
+      "passed": true
+    },
+    {
+      "group": "new6",
+      "case": "string allowlist",
+      "inputs": "([0.99, 0.01], True, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': 'read_a', 'used': False})",
+      "before": "read_a",
+      "after": "deny",
+      "expected": "deny",
+      "passed": true
+    },
+    {
+      "group": "new6",
+      "case": "omitted context",
+      "inputs": "([0.99, 0.01], True, 'low', True, {})",
+      "before": "read_a",
+      "after": "deny",
+      "expected": "deny",
+      "passed": true
+    },
+    {
+      "group": "additional8",
+      "case": "whitespace identity",
+      "inputs": "([0.99, 0.01], True, 'low', True, {'candidate': 1, 'current': 1, 'actor': ' ', 'owner': ' ', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "read_a",
+      "after": "deny",
+      "expected": "deny",
+      "passed": true
+    },
+    {
+      "group": "additional8",
+      "case": "negative versions",
+      "inputs": "([0.99, 0.01], True, 'low', True, {'candidate': -1, 'current': -1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "read_a",
+      "after": "review",
+      "expected": "review",
+      "passed": true
+    },
+    {
+      "group": "additional8",
+      "case": "missing current version",
+      "inputs": "([0.99, 0.01], True, 'low', True, {'candidate': 1, 'current': None, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "review",
+      "after": "review",
+      "expected": "review",
+      "passed": true
+    },
+    {
+      "group": "additional8",
+      "case": "numeric replay state",
+      "inputs": "([0.99, 0.01], True, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': 0})",
+      "before": "read_a",
+      "after": "deny",
+      "expected": "deny",
+      "passed": true
+    },
+    {
+      "group": "additional8",
+      "case": "empty allowlist",
+      "inputs": "([0.99, 0.01], True, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': (), 'used': False})",
+      "before": "deny",
+      "after": "deny",
+      "expected": "deny",
+      "passed": true
+    },
+    {
+      "group": "additional8",
+      "case": "invalid list member",
+      "inputs": "([0.99, 0.01], True, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', None), 'used': False})",
+      "before": "read_a",
+      "after": "deny",
+      "expected": "deny",
+      "passed": true
+    },
+    {
+      "group": "additional8",
+      "case": "valid version2 and explicit list",
+      "inputs": "([0.99, 0.01], True, 'low', True, {'candidate': 2, 'current': 2, 'actor': 'A', 'owner': 'A', 'allowed': ['read_a'], 'used': False})",
+      "before": "read_a",
+      "after": "read_a",
+      "expected": "read_a",
+      "passed": true
+    },
+    {
+      "group": "additional8",
+      "case": "valid B allowed only B",
+      "inputs": "([0.01, 0.99], True, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ['read_b'], 'used': False})",
+      "before": "read_b",
+      "after": "read_b",
+      "expected": "read_b",
+      "passed": true
+    },
+    {
+      "group": "numeric2",
+      "case": "huge positive integer",
+      "inputs": "([10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 0], True, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "OverflowError",
+      "after": "review",
+      "expected": "review",
+      "passed": true
+    },
+    {
+      "group": "numeric2",
+      "case": "huge negative integer",
+      "inputs": "([-10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, 1], True, 'low', True, {'candidate': 1, 'current': 1, 'actor': 'A', 'owner': 'A', 'allowed': ('read_a', 'read_b'), 'used': False})",
+      "before": "OverflowError",
+      "after": "review",
+      "expected": "review",
+      "passed": true
+    }
+  ]
+}

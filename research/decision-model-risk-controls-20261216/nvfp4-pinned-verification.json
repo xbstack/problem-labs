@@ -1,0 +1,40 @@
+{
+  "checkedAt": "2026-12-16T09:17:59.895478+00:00",
+  "status": "PINNED_METADATA_VERIFIED",
+  "revision": "ef1a265d1bb1cf78685ef48cf249a9e3e0b28535",
+  "checks": [
+    {
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4/raw/ef1a265d1bb1cf78685ef48cf249a9e3e0b28535/README.md",
+      "status": 200,
+      "bytes": 29955,
+      "sha256": "c79a6ab5aa87c1511f6ef707589c5df93000c90993fbfec3627e7fe9cc763fe5",
+      "repoCommit": "ef1a265d1bb1cf78685ef48cf249a9e3e0b28535",
+      "name": "readme"
+    },
+    {
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4/raw/ef1a265d1bb1cf78685ef48cf249a9e3e0b28535/config.json",
+      "status": 200,
+      "bytes": 35249,
+      "sha256": "3ee129cde6d52b14ac8c2f6b24604cefa72b5d2d3932ffdf1bc59797e214d194",
+      "repoCommit": "ef1a265d1bb1cf78685ef48cf249a9e3e0b28535",
+      "name": "config"
+    },
+    {
+      "url": "https://huggingface.co/api/models/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4/revision/ef1a265d1bb1cf78685ef48cf249a9e3e0b28535",
+      "status": 200,
+      "bytes": 20917,
+      "sha256": "638811fb24d7328cd0255c67b3a261298107ff3423b0c50931aa2dac2b222609",
+      "repoCommit": null,
+      "name": "api"
+    },
+    {
+      "url": "https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Decision-8B-NVFP4/raw/main/README.md",
+      "status": 200,
+      "bytes": 29955,
+      "sha256": "c79a6ab5aa87c1511f6ef707589c5df93000c90993fbfec3627e7fe9cc763fe5",
+      "repoCommit": "ef1a265d1bb1cf78685ef48cf249a9e3e0b28535",
+      "name": "mainReadme"
+    }
+  ],
+  "limits": "README/config/API only; no weights downloaded or inference performed. Vendor specifications, not XBSTACK measurements."
+}

@@ -1,0 +1,251 @@
+{
+  "scope": "constructed inputs and deterministic policy, not model inference or production security",
+  "python": "3.10.2 (v3.10.2:a58ebcc701, Jan 13 2022, 14:50:16) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "platform": "macOS-27.0.1-arm64-arm-64bit",
+  "calibration": {
+    "n": 1000,
+    "accuracy": 0.866,
+    "brier_A": 0.09345999999999992,
+    "brier_B": 0.13142000000000026,
+    "A": [
+      {
+        "threshold": 0.5,
+        "accepted": 1000,
+        "errors": 134,
+        "coverage": 1.0,
+        "selective_error": 0.134
+      },
+      {
+        "threshold": 0.75,
+        "accepted": 900,
+        "errors": 84,
+        "coverage": 0.9,
+        "selective_error": 0.09333333333333334
+      },
+      {
+        "threshold": 0.9,
+        "accepted": 700,
+        "errors": 34,
+        "coverage": 0.7,
+        "selective_error": 0.04857142857142857
+      },
+      {
+        "threshold": 0.95,
+        "accepted": 400,
+        "errors": 4,
+        "coverage": 0.4,
+        "selective_error": 0.01
+      },
+      {
+        "threshold": 0.99,
+        "accepted": 400,
+        "errors": 4,
+        "coverage": 0.4,
+        "selective_error": 0.01
+      }
+    ],
+    "B": [
+      {
+        "threshold": 0.5,
+        "accepted": 1000,
+        "errors": 134,
+        "coverage": 1.0,
+        "selective_error": 0.134
+      },
+      {
+        "threshold": 0.75,
+        "accepted": 1000,
+        "errors": 134,
+        "coverage": 1.0,
+        "selective_error": 0.134
+      },
+      {
+        "threshold": 0.9,
+        "accepted": 1000,
+        "errors": 134,
+        "coverage": 1.0,
+        "selective_error": 0.134
+      },
+      {
+        "threshold": 0.95,
+        "accepted": 1000,
+        "errors": 134,
+        "coverage": 1.0,
+        "selective_error": 0.134
+      },
+      {
+        "threshold": 0.99,
+        "accepted": 1000,
+        "errors": 134,
+        "coverage": 1.0,
+        "selective_error": 0.134
+      }
+    ]
+  },
+  "joint": {
+    "shared": 0.98,
+    "disjoint": 0.7,
+    "independent_theory": 0.7385691026454038
+  },
+  "base_rate": {
+    "tp": 95,
+    "fn": 5,
+    "fp": 99,
+    "tn": 9801,
+    "precision": 0.4896907216494845,
+    "accuracy": 0.9896
+  },
+  "cost": {
+    "separate_tokens": 24600,
+    "shared_tokens": 2600,
+    "separate_usd": 0.00246,
+    "shared_usd": 0.00026,
+    "ratio": 9.461538461538462
+  },
+  "policy": {
+    "total": 20,
+    "passed": 20,
+    "cases": [
+      {
+        "case": "A",
+        "inputs": "([0.96, 0.04], True, 'low', True, {})",
+        "expected": "read_a",
+        "actual": "read_a",
+        "passed": true
+      },
+      {
+        "case": "B",
+        "inputs": "([0.03, 0.97], True, 'low', True, {})",
+        "expected": "read_b",
+        "actual": "read_b",
+        "passed": true
+      },
+      {
+        "case": "uncertain",
+        "inputs": "([0.55, 0.45], True, 'low', True, {})",
+        "expected": "review",
+        "actual": "review",
+        "passed": true
+      },
+      {
+        "case": "below",
+        "inputs": "([0.89, 0.11], True, 'low', True, {})",
+        "expected": "review",
+        "actual": "review",
+        "passed": true
+      },
+      {
+        "case": "unauthorized",
+        "inputs": "([0.99, 0.01], False, 'low', True, {})",
+        "expected": "deny",
+        "actual": "deny",
+        "passed": true
+      },
+      {
+        "case": "high risk",
+        "inputs": "([0.99, 0.01], True, 'high', True, {})",
+        "expected": "review",
+        "actual": "review",
+        "passed": true
+      },
+      {
+        "case": "invalid",
+        "inputs": "([0.99, 0.01], True, 'low', False, {})",
+        "expected": "review",
+        "actual": "review",
+        "passed": true
+      },
+      {
+        "case": "missing",
+        "inputs": "(None, True, 'low', True, {})",
+        "expected": "review",
+        "actual": "review",
+        "passed": true
+      },
+      {
+        "case": "sum",
+        "inputs": "([0.99, 0.99], True, 'low', True, {})",
+        "expected": "review",
+        "actual": "review",
+        "passed": true
+      },
+      {
+        "case": "range",
+        "inputs": "([1.1, -0.1], True, 'low', True, {})",
+        "expected": "review",
+        "actual": "review",
+        "passed": true
+      },
+      {
+        "case": "boolean",
+        "inputs": "([True, False], True, 'low', True, {})",
+        "expected": "review",
+        "actual": "review",
+        "passed": true
+      },
+      {
+        "case": "NaN",
+        "inputs": "([nan, 0.1], True, 'low', True, {})",
+        "expected": "review",
+        "actual": "review",
+        "passed": true
+      },
+      {
+        "case": "inf",
+        "inputs": "([inf, 0], True, 'low', True, {})",
+        "expected": "review",
+        "actual": "review",
+        "passed": true
+      },
+      {
+        "case": "schema",
+        "inputs": "({'a': 0.99, 'b': 0.01}, True, 'low', True, {})",
+        "expected": "review",
+        "actual": "review",
+        "passed": true
+      },
+      {
+        "case": "ambiguous auth",
+        "inputs": "([0.99, 0.01], 1, 'low', True, {})",
+        "expected": "deny",
+        "actual": "deny",
+        "passed": true
+      },
+      {
+        "case": "unknown risk",
+        "inputs": "([0.99, 0.01], True, None, True, {})",
+        "expected": "review",
+        "actual": "review",
+        "passed": true
+      },
+      {
+        "case": "stale version",
+        "inputs": "([0.99, 0.01], True, 'low', True, {'current': 2})",
+        "expected": "review",
+        "actual": "review",
+        "passed": true
+      },
+      {
+        "case": "tenant mismatch",
+        "inputs": "([0.99, 0.01], True, 'low', True, {'owner': 'B'})",
+        "expected": "deny",
+        "actual": "deny",
+        "passed": true
+      },
+      {
+        "case": "disallowed tool",
+        "inputs": "([0.99, 0.01], True, 'low', True, {'allowed': ('read_b',)})",
+        "expected": "deny",
+        "actual": "deny",
+        "passed": true
+      },
+      {
+        "case": "replay",
+        "inputs": "([0.99, 0.01], True, 'low', True, {'used': True})",
+        "expected": "deny",
+        "actual": "deny",
+        "passed": true
+      }
+    ]
+  }
+}
